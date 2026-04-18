@@ -1,0 +1,355 @@
+const benefits = [
+  'być blisko jednego z najbardziej medialnych projektów technologicznych w Polsce',
+  'wejść wcześniej w temat, który może stać się elementem nowej rewolucji biznesowej',
+  'lepiej zrozumieć, jak humanoidy mogą być wykorzystywane w budowaniu przewagi biznesowej',
+  'dotrzeć do młodych, ambitnych i przedsiębiorczych odbiorców',
+  'pojawić się w przestrzeni łączącej technologię, media, edukację i biznes',
+  'skorzystać z okazji do bezpośredniej rozmowy z twórcami projektu',
+  'być przy temacie humanoidów na etapie, na którym wciąż można być przed innymi',
+];
+
+const topics = [
+  'relacja człowieka z robotem humanoidalnym',
+  'potencjał humanoidów jako kierunku, którym warto interesować się już dziś',
+  'praktyczne spojrzenie na to, jak takie projekty przyciągają uwagę rynku, mediów i biznesu',
+  'rola odwagi, zaangażowania i działania poza standardowym schematem',
+];
+
+const schedule = [
+  'Przywitanie uczestników',
+  'Wystąpienia zaproszonych ekspertów',
+  'Część studencka poświęcona projektowi i znaczeniu aktywnego podejmowania działań',
+  'Spotkanie z Edwardem Warchockim na żywo',
+  'Rozmowa wokół projektu, jego znaczenia i potencjału',
+  'Sesja Q&A',
+];
+
+// Uzupełnij danymi organizatorów
+const organizers = [
+  { initials: 'JK', name: 'Jan Kowalski', role: 'Koordynator projektu', phone: '+48 600 000 001' },
+  { initials: 'AN', name: 'Anna Nowak',   role: 'PR i partnerstwa',     phone: '+48 600 000 002' },
+];
+
+/* ─── Icons ──────────────────────────────────────────────────── */
+
+function IgIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+    </svg>
+  );
+}
+
+function LiIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width={14} height={14} fill="currentColor" aria-hidden="true">
+      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+    </svg>
+  );
+}
+
+function CamIcon({ size = 28 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+      <path d="M12 15.2A3.2 3.2 0 1 0 12 8.8a3.2 3.2 0 0 0 0 6.4zm0-8.4a5.2 5.2 0 1 1 0 10.4A5.2 5.2 0 0 1 12 6.8zM9.6 2L8.17 3.5H4C2.9 3.5 2 4.4 2 5.5v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-14c0-1.1-.9-2-2-2h-4.17L14.4 2H9.6z" />
+    </svg>
+  );
+}
+
+/* ─── Page ───────────────────────────────────────────────────── */
+
+export default function Page() {
+  return (
+    <main>
+
+      {/* ══ HERO ══════════════════════════════════════════════ */}
+      <section className="hero">
+        <span className="heroOrb heroOrbBlue" aria-hidden="true" />
+        <span className="heroOrb heroOrbCyan"  aria-hidden="true" />
+
+        <div className="shell heroGrid">
+          <div className="heroIn">
+            <p className="eyebrow light">Brief wydarzenia</p>
+            <h1>Człowieku!<br />Edek na uczelni</h1>
+            <p className="lead">
+              Robot humanoidalny na Politechnice Warszawskiej. Spotkanie dla firm chcących
+              być blisko technologii humanoidalnej zanim temat stanie się oczywisty dla rynku.
+            </p>
+            <div className="heroMeta">
+              <span>29 KWIETNIA</span>
+              <span>14:00</span>
+              <span>MAŁA AULA · PW</span>
+              <span>PATRONAT: WAiNS PW</span>
+            </div>
+            {/* Zaktualizuj linki do właściwych profili */}
+            <div className="socialLinks">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="socialLink">
+                <IgIcon /> Instagram
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="socialLink">
+                <LiIcon /> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div className="photoSlot photoSlotDark heroInDelay">
+            <CamIcon size={30} />
+            <p>Zdjęcie z wydarzenia<br />lub zdjęcie Edwarda Warchockiego</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ 01 / O WYDARZENIU ═════════════════════════════════ */}
+      <section className="section">
+        <div className="shell twoColNarrow">
+          <div data-reveal>
+            <span className="secNum">01 / O WYDARZENIU</span>
+            <p className="eyebrow blue">Dlaczego to spotkanie jest istotne</p>
+            <h2 style={{ marginTop: 6, marginBottom: 12 }}>29 kwietnia, Politechnika Warszawska</h2>
+            <p>
+              Spotkanie z udziałem Edwarda Warchockiego — projektu, który w krótkim czasie
+              przyciągnął setki milionów odbiorców i stał się jednym z najmocniej rozpoznawalnych
+              symboli nowej fali technologii w Polsce i na świecie.
+            </p>
+            <p>
+              Wydarzenie połączy obecność robota na żywo, rozmowę o przyszłości interakcji
+              człowieka z maszyną oraz perspektywę humanoidów jako kierunku, który może
+              zrewolucjonizować rynek i wpłynąć na nowe modele biznesowe.
+            </p>
+          </div>
+
+          <div data-reveal data-delay="2">
+            <div className="infoPanel">
+              <div className="infoGrid">
+                <div className="infoCard accent">
+                  <span>Data</span>
+                  <strong>29 kwietnia</strong>
+                </div>
+                <div className="infoCard">
+                  <span>Godzina</span>
+                  <strong>14:00</strong>
+                </div>
+                <div className="infoCard wide">
+                  <span>Miejsce</span>
+                  <strong>Mała Aula, Politechnika Warszawska</strong>
+                </div>
+                <div className="infoCard">
+                  <span>Patronat</span>
+                  <strong>WAiNS PW</strong>
+                </div>
+                <div className="infoCard">
+                  <span>Wstęp</span>
+                  <strong>Otwarty</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ 02–03 / KONTEKST + KORZYŚCI ══════════════════════ */}
+      <section className="section mutedSection">
+        <div className="shell">
+          <div data-reveal className="callout">
+            <span className="secNum">02 / KONTEKST</span>
+            <p>
+              Humanoidy stają się dla firm sygnałem nadchodzącej zmiany. Największą przewagę
+              budują ci, którzy rozumieją kierunek odpowiednio wcześnie. To spotkanie to szansa,
+              by być tam zanim temat stanie się oczywisty dla większości rynku.
+            </p>
+          </div>
+
+          <div>
+            <div data-reveal>
+              <span className="secNum">03 / KORZYŚCI</span>
+              <p className="eyebrow blue">Dla uczestników i partnerów</p>
+              <h2 style={{ marginTop: 6 }}>Po co wejść w ten temat już teraz</h2>
+            </div>
+            <div className="benefitsGrid" style={{ marginTop: 14 }}>
+              {benefits.map((item, i) => (
+                <div
+                  className="benefitCard"
+                  key={item}
+                  data-reveal
+                  data-delay={String((i % 2) + 1)}
+                >
+                  <span className="dot" />
+                  <p>{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ 04 / PROGRAM ══════════════════════════════════════ */}
+      <section className="section">
+        <div className="shell twoColNarrow">
+          <div data-reveal>
+            <span className="secNum">04 / PROGRAM</span>
+            <p className="eyebrow blue">Co będzie się działo</p>
+            <h2 style={{ marginTop: 6 }}>Ramowy program spotkania</h2>
+            <p style={{ marginTop: 10 }}>
+              Wystąpienia ekspertów, perspektywa studentów zaangażowanych w projekt
+              oraz spotkanie z Edwardem Warchockim i jego twórcami na żywo.
+            </p>
+            <div className="topicList">
+              {topics.map((item) => (
+                <div className="topicRow" key={item}>
+                  <span />
+                  <p style={{ color: 'var(--text)' }}>{item}</p>
+                </div>
+              ))}
+            </div>
+            <p>
+              Twórcy projektu dają uczestnikom rzadką okazję do bezpośredniej rozmowy
+              z osobami, które realnie go budują od środka.
+            </p>
+          </div>
+
+          <div data-reveal data-delay="2">
+            <div className="scheduleCard">
+              <span className="secNum">Kolejność</span>
+              <p className="eyebrow blue">Przebieg</p>
+              <div className="scheduleList" style={{ marginTop: 12 }}>
+                {schedule.map((item, index) => (
+                  <div
+                    className="scheduleRow"
+                    key={item}
+                    data-reveal
+                    data-delay={String(Math.min(index + 1, 5))}
+                  >
+                    <div className="num">{String(index + 1).padStart(2, '0')}</div>
+                    <div className="scheduleText">{item}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ 05 / O EDWARDZIE ══════════════════════════════════ */}
+      <section className="section darkBand">
+        <div className="shell twoCol">
+          <div data-reveal>
+            <span className="secNumDark">05 / O PROJEKCIE</span>
+            <p className="eyebrow light">O Edwardzie Warchockim</p>
+            <h2 style={{ marginTop: 6, marginBottom: 12 }}>
+              Projekt łączący technologię, media i biznes
+            </h2>
+            <p>
+              Nie tylko ciekawy projekt technologiczny. Mocny przykład tego, jak humanoidy
+              mogą generować zasięgi, przyciągać uwagę mediów i otwierać rozmowy o realnym
+              potencjale biznesowym.
+            </p>
+            <div className="statsGrid">
+              <div className="statCard" data-reveal data-delay="1">
+                <strong>500+ mln</strong>
+                <span>wyświetleń</span>
+              </div>
+              <div className="statCard" data-reveal data-delay="2">
+                <strong>#1</strong>
+                <span>robot influencer PL</span>
+              </div>
+              <div className="statCard" data-reveal data-delay="3">
+                <strong>global</strong>
+                <span>zainteresowanie mediów</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="photoSlot photoSlotDark"
+            data-reveal
+            data-delay="2"
+            style={{ minHeight: 220 }}
+          >
+            <CamIcon size={28} />
+            <p>Zdjęcie Edwarda Warchockiego<br />lub kadr z materiału wideo</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ 06 / PODSUMOWANIE ═════════════════════════════════ */}
+      <section className="section finalSection">
+        <div className="shell finalCard" data-reveal>
+          <span className="secNum">06 / PODSUMOWANIE</span>
+          <p className="eyebrow blue">Podsumowanie</p>
+          <h2 style={{ marginTop: 6, marginBottom: 10 }}>
+            Wydarzenie dla tych, którzy chcą być blisko technologii wcześniej niż inni
+          </h2>
+          <p>
+            Człowieku! Edek na uczelni to spotkanie dla osób i firm rozumiejących,
+            że największe szanse pojawiają się wtedy, gdy większość dopiero zaczyna
+            dostrzegać kierunek zmian.
+          </p>
+          <div className="finalMeta">
+            <span>29 KWIETNIA</span>
+            <span>14:00</span>
+            <span>MAŁA AULA · POLITECHNIKA WARSZAWSKA</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ 07 / KONTAKT ══════════════════════════════════════ */}
+      <section className="section organizersSection">
+        <div className="shell">
+          <div data-reveal>
+            <span className="secNum">07 / KONTAKT</span>
+            <p className="eyebrow blue">Kontakt z organizatorami</p>
+            <h2 style={{ marginTop: 6 }}>Masz pytania? Skontaktuj się bezpośrednio</h2>
+          </div>
+          {/* Uzupełnij imiona, role i numery telefonów organizatorów */}
+          <div className="organizersGrid">
+            {organizers.map((org, i) => (
+              <div
+                className="organizerCard"
+                key={org.phone}
+                data-reveal
+                data-delay={String(i + 1)}
+              >
+                <div className="organizerAvatar">{org.initials}</div>
+                <div className="organizerInfo">
+                  <strong>{org.name}</strong>
+                  <span>{org.role}</span>
+                </div>
+                <a
+                  href={`tel:${org.phone.replace(/\s/g, '')}`}
+                  className="phoneBtn"
+                >
+                  <PhoneIcon />
+                  {org.phone}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ FOOTER ════════════════════════════════════════════ */}
+      <footer className="siteFooter">
+        <div className="shell footerInner">
+          <span>Człowieku! Edek na uczelni · 29 KWIETNIA · POLITECHNIKA WARSZAWSKA</span>
+          <div className="footerSocial">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="footerSocialLink">
+              <IgIcon size={14} /> Instagram
+            </a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="footerSocialLink">
+              <LiIcon size={14} /> LinkedIn
+            </a>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  );
+}
