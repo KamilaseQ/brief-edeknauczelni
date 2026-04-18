@@ -19,7 +19,7 @@ const topics = [
 const schedule = [
   'Przywitanie uczestników',
   'Wystąpienia zaproszonych ekspertów',
-  'Część studencka — projekt i znaczenie aktywnego działania',
+  'Część studencka, projekt i znaczenie aktywnego działania',
   'Spotkanie z Edwardem Warchockim na żywo',
   'Rozmowa o projekcie, jego znaczeniu i potencjale',
   'Sesja Q&A',
@@ -139,7 +139,7 @@ export default function Page() {
             <p className="eyebrow blue">Co to za wydarzenie</p>
             <h2 style={{ marginTop: 6, marginBottom: 12 }}>29 kwietnia, Politechnika Warszawska</h2>
             <p>
-              Spotkanie z udziałem Edwarda Warchockiego — projektu, który w krótkim czasie
+              Spotkanie z udziałem Edwarda Warchockiego, projektu, który w krótkim czasie
               przyciągnął setki milionów odbiorców i stał się jednym z najmocniej rozpoznawalnych
               symboli nowej fali technologii w Polsce i na świecie.
             </p>
@@ -188,7 +188,7 @@ export default function Page() {
               Humanoidy stają się zarówno dla funkcjonujących firm, jak i dla młodych ludzi
               wchodzących dopiero na rynek, sygnałem nadchodzących zmian i nowych możliwości
               biznesowych. To szansa, by wejść w trendujący kierunek zanim stanie się oczywisty
-              dla większości — i zbudować przewagę, która procentuje z czasem. Niezależnie od tego,
+              dla większości i zbudować przewagę, która procentuje z czasem. Niezależnie od tego,
               czy reprezentujesz organizację, markę, czy dopiero szukasz swojego miejsca
               w innowacyjnym biznesie.
             </p>
@@ -278,7 +278,7 @@ export default function Page() {
             <p>
               Robot humanoidalny z globalną rozpoznawalnością. Projekt, który udowodnił,
               że humanoidy mogą generować realne zasięgi, przyciągać uwagę mediów i otwierać
-              rozmowy o potencjale biznesowym — i to wszystko jednocześnie.
+              rozmowy o potencjale biznesowym i to wszystko jednocześnie.
             </p>
 
             <div className="edwardLinks" data-reveal data-delay="1">
@@ -313,7 +313,7 @@ export default function Page() {
           </div>
 
           <div className="edwardImgWrap" data-reveal data-delay="2">
-            <img src="/edward.jpg" alt="Edward Warchocki" className="edwardImg" />
+            <img src="/edekfotka.webp" alt="Edward Warchocki" className="edwardImg" />
           </div>
         </div>
       </section>
@@ -348,7 +348,7 @@ export default function Page() {
             <h2 style={{ marginTop: 6 }}>Skontaktuj się lub dowiedz się więcej</h2>
           </div>
 
-          {/* Linki do wydarzenia — 3-kolumnowy grid */}
+          {/* Linki do wydarzenia - 3-kolumnowy grid */}
           <div className="eventLinksGrid" data-reveal data-delay="1">
             <a href="https://edeknauczelni.pl" target="_blank" rel="noopener noreferrer" className="eventLinkCard eventLinkCardMain">
               <GlobeIcon size={20} />

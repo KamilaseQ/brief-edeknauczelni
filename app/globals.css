@@ -123,7 +123,7 @@ p + p { margin-top: 10px; }
 [data-reveal][data-delay='6'] { transition-delay: 480ms; }
 
 /* ═══════════════════════════════════════════════════════════
-   HERO — CSS-only animation (above the fold, no JS needed)
+   HERO - CSS-only animation (above the fold, no JS needed)
 ═══════════════════════════════════════════════════════════ */
 @keyframes heroIn {
   from { opacity: 0; transform: translateY(20px); }
@@ -210,7 +210,7 @@ p + p { margin-top: 10px; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   HERO — website link (replaces social links)
+   HERO - website link (replaces social links)
 ═══════════════════════════════════════════════════════════ */
 .heroSiteLink {
   display: inline-flex;
@@ -523,7 +523,7 @@ p + p { margin-top: 10px; }
 .phoneBtn:hover { background: #1d4ed8; transform: scale(1.04); }
 
 /* ═══════════════════════════════════════════════════════════
-   HERO — organizer contact pills
+   HERO - organizer contact pills
 ═══════════════════════════════════════════════════════════ */
 .heroOrgPills {
   display: flex;
@@ -552,7 +552,7 @@ p + p { margin-top: 10px; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SCHEDULE — visual break between parts
+   SCHEDULE - visual break between parts
 ═══════════════════════════════════════════════════════════ */
 .scheduleBreak {
   display: flex;
@@ -578,7 +578,7 @@ p + p { margin-top: 10px; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   EDWARD — social links in dark band
+   EDWARD - social links in dark band
 ═══════════════════════════════════════════════════════════ */
 .edwardLinks { margin-top: 18px; }
 .edwardLinkRow {
@@ -608,7 +608,7 @@ p + p { margin-top: 10px; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   ORGANIZERS — redesigned card with actions row
+   ORGANIZERS - redesigned card with actions row
 ═══════════════════════════════════════════════════════════ */
 .organizerCard { align-items: flex-start; }
 
@@ -645,7 +645,7 @@ p + p { margin-top: 10px; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   EVENT LINKS GRID — website + IG + TikTok cards
+   EVENT LINKS GRID - website + IG + TikTok cards
 ═══════════════════════════════════════════════════════════ */
 .eventLinksGrid {
   display: grid;
